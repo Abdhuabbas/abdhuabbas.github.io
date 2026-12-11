@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lapak Pintar — Template & Spreadsheet UMKM Siap Pakai</title>
-<meta name="description" content="Template dan spreadsheet praktis untuk UMKM Indonesia: pembukuan otomatis, kartu stok, hitung HPP, dan 39 produk digital siap pakai. Sekali bayar, pakai selamanya.">
+<meta name="description" content="Template dan spreadsheet praktis untuk UMKM Indonesia: pembukuan otomatis, kartu stok, hitung HPP, dan 41 produk digital siap pakai. Sekali bayar, pakai selamanya.">
 <style>
   :root{
     --green:#1B4332; --green-d:#0E2A1F; --gold:#E9C46A; --cream:#FFFBEB; --red:#E4572E;
@@ -20,7 +20,8 @@
   .brand span{color:var(--gold)}
   .nav a.btn{margin-left:8px}
   /* buttons */
-  .btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;transition:.15s}
+  .btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;transition:filter .15s,background-color .15s}
+  .btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
   .btn-gold{background:var(--gold);color:var(--green-d)}
   .btn-gold:hover{filter:brightness(1.07)}
   .btn-red{background:var(--red);color:#fff}
@@ -48,7 +49,7 @@
   .hero-card .total td{border-bottom:none;font-size:16px;color:var(--green)}
   /* sections */
   section{padding:56px 0}
-  .kicker{color:var(--red);font-weight:800;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:8px}
+  .kicker{color:#c2431f;font-weight:800;font-size:13.5px;margin-bottom:8px}
   h2{font-size:30px;line-height:1.25;color:var(--green-d);margin-bottom:10px}
   .lead{color:var(--muted);max-width:640px;margin-bottom:30px}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -56,7 +57,8 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
   .card h3{font-size:17px;color:var(--green-d);margin-bottom:6px}
   .card p{font-size:14.5px;color:var(--muted)}
-  .card .ico{font-size:24px;margin-bottom:10px}
+  .card .ico{width:40px;height:40px;border-radius:10px;background:#e8f3ec;color:var(--green);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+  .card .ico svg{width:22px;height:22px}
   /* products */
   .prod{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column}
   .prod .tag{align-self:flex-start;background:var(--green);color:#fff;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:12px}
@@ -156,12 +158,12 @@
     <p class="lead">Banyak pemilik warung bekerja keras dari pagi sampai malam, tetapi tetap kesulitan membaca kondisi keuangan usahanya sendiri.</p>
     <div class="grid2">
       <div class="card">
-        <div class="ico">🧾</div>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></div>
         <h3>Catatan manual berantakan</h3>
         <p>Buku tulis &amp; nota kertas mudah terselip. Mencatat di buku tulis atau kertas bon sering membuat angka terlewat saat warung sedang ramai. Di akhir minggu, tulisan sulit dibaca ulang dan uang modal tercampur dengan uang belanja rumah tangga.</p>
       </div>
       <div class="card">
-        <div class="ico">❓</div>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg></div>
         <h3>Tidak tahu untung-rugi</h3>
         <p>Laci kas terasa penuh tapi bingung sisanya. Jualan terlihat laris setiap hari, namun saat waktunya kulakan lagi, uang kas terasa pas-pasan. Tanpa laporan Laba Rugi yang jelas, sulit mengetahui apakah toko benar-benar untung atau justru rugi pelan-pelan.</p>
       </div>
@@ -176,12 +178,12 @@
     <p class="lead">Dirancang khusus agar pedagang kecil tidak perlu menghitung ulang pakai kalkulator setiap malam.</p>
     <div class="grid2">
       <div class="card">
-        <div class="ico">💰</div>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg></div>
         <h3>Arus Kas otomatis</h3>
         <p>Setiap uang masuk dari penjualan dan uang keluar untuk kulakan atau biaya harian langsung memperbarui saldo kas warung secara langsung.</p>
       </div>
       <div class="card">
-        <div class="ico">📈</div>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><path d="M15 6h4v4"/></svg></div>
         <h3>Laba Rugi otomatis</h3>
         <p>Lihat total penjualan, modal barang terjual, biaya operasional, hingga laba bersih bulanan dalam satu tampilan yang rapi.</p>
       </div>
@@ -197,7 +199,7 @@
 
     <div class="bundle" style="margin-bottom:22px">
       <div>
-        <h3>Paket Lengkap UMKM — <em>34 Template &amp; Spreadsheet</em></h3>
+        <h3>Paket Lengkap UMKM — <em>38 Template &amp; Spreadsheet</em></h3>
         <p>Satu paket untuk semua kebutuhan catatan usaha: keuangan, stok, pelanggan, sampai promosi.</p>
         <ul>
           <li>Keuangan &amp; hitung harga jual</li>
@@ -207,9 +209,9 @@
         </ul>
       </div>
       <div class="bprice">
-        <div class="was">Rp1.092.000</div>
+        <div class="was">Rp1.218.000</div>
         <div class="now">Rp249.000</div>
-        <div class="save">Hemat Rp843.000 (77%)</div>
+        <div class="save">Hemat Rp969.000 (80%)</div>
         <a class="btn btn-gold" href="https://lynk.id/mollabetta/zn95l7wv3ex8">Ambil Paket Lengkap</a>
       </div>
     </div>
@@ -339,7 +341,7 @@
       <div class="stat">
         <div><b>30%</b><span>komisi per penjualan</span></div>
         <div><b>Rp0</b><span>modal awal</span></div>
-        <div><b>39</b><span>produk bisa dijual</span></div>
+        <div><b>41</b><span>produk bisa dijual</span></div>
       </div>
       <div class="row">
         <a class="btn btn-gold" href="https://utas.me/lapakpintar/profile-page/ztcwbs">Daftar Reseller via Utas</a>
