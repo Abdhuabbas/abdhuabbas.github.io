@@ -1,377 +1,190 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lapak Pintar — Template & Spreadsheet UMKM Siap Pakai</title>
-<meta name="description" content="Template dan spreadsheet praktis untuk UMKM Indonesia: pembukuan otomatis, kartu stok, hitung HPP, dan 41 produk digital siap pakai. Sekali bayar, pakai selamanya.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lapak Pintar — Produk Anak & Template UMKM Siap Pakai</title>
+<meta name="description" content="Worksheet dan modul anak printable, spreadsheet keuangan UMKM, template catatan usaha. Harga jelas, bisa QRIS, kupon HEMAT15 di Mayar.">
 <style>
-  :root{
-    --green:#1B4332; --green-d:#0E2A1F; --gold:#E9C46A; --cream:#FFFBEB; --red:#E4572E;
-    --ink:#1c2a24; --muted:#5a6b62; --card:#ffffff; --line:#e7e2cf;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-  /* header */
-  header{background:var(--green-d);color:var(--cream);position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.25)}
-  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-  .brand{font-weight:800;font-size:22px;letter-spacing:.3px}
-  .brand span{color:var(--gold)}
-  .nav a.btn{margin-left:8px}
-  /* buttons */
-  .btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;transition:filter .15s,background-color .15s}
-  .btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-  .btn-gold{background:var(--gold);color:var(--green-d)}
-  .btn-gold:hover{filter:brightness(1.07)}
-  .btn-red{background:var(--red);color:#fff}
-  .btn-red:hover{filter:brightness(1.08)}
-  .btn-ghost{border:2px solid var(--cream);color:var(--cream)}
-  .btn-green{background:var(--green);color:#fff}
-  .btn-outline{border:2px solid var(--green);color:var(--green)}
-  /* hero */
-  .hero{background:var(--green);color:var(--cream);padding:64px 0 56px}
-  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
-  .badge{display:inline-block;background:rgba(233,196,106,.18);color:var(--gold);border:1px solid var(--gold);padding:5px 14px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:16px}
-  .hero h1{font-size:42px;line-height:1.15;margin-bottom:14px}
-  .hero h1 em{color:var(--gold);font-style:normal}
-  .hero p{font-size:17px;color:#e9e4cf;max-width:520px;margin-bottom:24px}
-  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-  .ticks{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:#d8d2b8}
-  .ticks b{color:var(--gold)}
-  .hero-card{background:var(--cream);color:var(--ink);border-radius:16px;padding:22px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
-  .hero-card h3{font-size:15px;color:var(--green);margin-bottom:4px}
-  .hero-card .sub{font-size:13px;color:var(--muted);margin-bottom:14px}
-  .hero-card table{width:100%;border-collapse:collapse;font-size:14px}
-  .hero-card td{padding:7px 0;border-bottom:1px solid var(--line)}
-  .hero-card td:last-child{text-align:right;font-weight:700}
-  .hero-card .neg{color:var(--red)}
-  .hero-card .total td{border-bottom:none;font-size:16px;color:var(--green)}
-  /* sections */
-  section{padding:56px 0}
-  .kicker{color:#c2431f;font-weight:800;font-size:13.5px;margin-bottom:8px}
-  h2{font-size:30px;line-height:1.25;color:var(--green-d);margin-bottom:10px}
-  .lead{color:var(--muted);max-width:640px;margin-bottom:30px}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-  .card h3{font-size:17px;color:var(--green-d);margin-bottom:6px}
-  .card p{font-size:14.5px;color:var(--muted)}
-  .card .ico{width:40px;height:40px;border-radius:10px;background:#e8f3ec;color:var(--green);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
-  .card .ico svg{width:22px;height:22px}
-  /* products */
-  .prod{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column}
-  .prod .tag{align-self:flex-start;background:var(--green);color:#fff;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:12px}
-  .prod .tag.hot{background:var(--red)}
-  .prod h3{font-size:17px;color:var(--green-d);margin-bottom:6px}
-  .prod p{font-size:14px;color:var(--muted);flex:1}
-  .price{margin:16px 0 12px}
-  .price .now{font-size:24px;font-weight:800;color:var(--green)}
-  .price .was{font-size:14px;color:var(--muted);text-decoration:line-through;margin-left:8px}
-  .prod a{margin-top:auto}
-  /* bundle banner */
-  .bundle{background:var(--green-d);color:var(--cream);border-radius:18px;padding:36px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
-  .bundle h3{font-size:26px;margin-bottom:8px}
-  .bundle h3 em{color:var(--gold);font-style:normal}
-  .bundle p{color:#d8d2b8;font-size:15px}
-  .bundle ul{margin:14px 0 0 18px;color:#e9e4cf;font-size:14.5px}
-  .bundle .bprice{text-align:center;background:rgba(233,196,106,.1);border:1px dashed var(--gold);border-radius:14px;padding:22px}
-  .bundle .bprice .was{color:#b9b294;text-decoration:line-through;font-size:16px}
-  .bundle .bprice .now{font-size:38px;font-weight:800;color:var(--gold);line-height:1.1}
-  .bundle .bprice .save{color:#fff;font-weight:700;margin:6px 0 16px}
-  /* discount */
-  .coupon{background:#fff;border:2px dashed var(--red);border-radius:16px;padding:28px;text-align:center}
-  .coupon .code{font-size:34px;font-weight:800;letter-spacing:3px;color:var(--red);margin:8px 0}
-  .coupon p{color:var(--muted);font-size:14.5px}
-  /* steps */
-  .step{text-align:left}
-  .step .num{width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--green-d);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px}
-  /* reseller */
-  .reseller{background:var(--green);color:var(--cream);border-radius:18px;padding:36px}
-  .reseller h3{font-size:26px;margin-bottom:8px}
-  .reseller h3 em{color:var(--gold);font-style:normal}
-  .reseller p{color:#e9e4cf;max-width:640px;font-size:15px}
-  .reseller .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
-  .reseller .stat{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}
-  .reseller .stat div b{display:block;font-size:24px;color:var(--gold)}
-  .reseller .stat div span{font-size:13px;color:#d8d2b8}
-  /* stores + footer */
-  .stores{display:flex;gap:12px;flex-wrap:wrap}
-  footer{background:var(--green-d);color:#b9b294;padding:34px 0;font-size:13.5px;text-align:center}
-  footer b{color:var(--cream)}
-  @media(max-width:820px){
-    .hero-grid,.bundle{grid-template-columns:1fr}
-    .grid2,.grid3{grid-template-columns:1fr}
-    .hero h1{font-size:32px}
-    h2{font-size:25px}
-    .nav .btn-ghost{display:none}
-  }
+/* Hallmark floor diterapkan manual: token di :root, tanpa eyebrow, tanpa gradasi ungu,
+   tanpa kartu-dalam-kartu, tanpa emoji ikon, hero utuh satu layar, merek Lapak menang. */
+:root{
+  --hijau:#1B4332; --hijau-gelap:#0E2A1F; --emas:#E9C46A; --krem:#FFFBEB;
+  --aksen:#E4572E; --tinta:#1c2420; --redup:#5a665f; --garis:#ddd5bd;
+  --font-judul:Georgia,"Times New Roman",serif;
+  --font-isi:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip;margin:0}
+body{background:var(--krem);color:var(--tinta);font-family:var(--font-isi);font-size:17px;line-height:1.55}
+a{color:var(--hijau)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
+.bungkus{max-width:1080px;margin:0 auto;padding:0 20px}
+header{border-bottom:2px solid var(--hijau);background:var(--krem)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px;gap:16px;flex-wrap:wrap}
+.merek{font-family:var(--font-judul);font-size:26px;font-weight:700;color:var(--hijau-gelap);text-decoration:none}
+.merek span{color:var(--aksen)}
+.nav nav{display:flex;gap:20px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;font-size:15px}
+.hero{padding:56px 0 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+.hero h1{font-family:var(--font-judul);font-size:clamp(34px,5.2vw,54px);line-height:1.08;margin:0 0 16px;color:var(--hijau-gelap);overflow-wrap:break-word;min-width:0}
+.hero p{margin:0 0 24px;max-width:34em}
+.tombol{display:inline-block;background:var(--hijau);color:var(--krem);text-decoration:none;
+  padding:14px 26px;border-radius:8px;font-weight:700;transition:transform .18s cubic-bezier(0.23,1,0.32,1),background .18s}
+.tombol:hover{background:var(--hijau-gelap)}
+.tombol:active{transform:scale(.97)}
+.tombol-kedua{display:inline-block;margin-left:14px;font-weight:600}
+.buku{background:#fff;border:1px solid var(--garis);border-top:6px solid var(--emas);padding:22px}
+.buku h2{font-family:var(--font-judul);font-size:20px;margin:0 0 4px;color:var(--hijau-gelap)}
+.buku .catatan{color:var(--redup);font-size:14px;margin:0 0 14px}
+.buku table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.buku td{padding:9px 0;border-bottom:1px dashed var(--garis)}
+.buku td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.buku tr.total td{border-bottom:none;border-top:2px solid var(--hijau);font-size:19px;color:var(--hijau-gelap)}
+section{padding:44px 0;border-top:1px solid var(--garis)}
+section h2{font-family:var(--font-judul);font-size:clamp(26px,3.6vw,36px);margin:0 0 8px;color:var(--hijau-gelap)}
+section .pengantar{color:var(--redup);margin:0 0 28px;max-width:38em}
+.daftar{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.produk{padding:20px 0;border-top:1px solid var(--garis);display:grid;grid-template-columns:1fr auto;gap:6px 20px}
+.produk h3{margin:0;font-size:19px}
+.produk h3 a{text-decoration:none}
+.produk h3 a:hover{text-decoration:underline}
+.produk p{margin:0;color:var(--redup);font-size:15px;grid-column:1}
+.harga{font-family:var(--font-judul);font-size:22px;font-weight:700;color:var(--hijau);white-space:nowrap}
+.untuk{font-size:14px;color:var(--aksen);font-weight:700}
+.langkah{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.langkah div{border-top:3px solid var(--hijau);padding-top:14px}
+.langkah b{font-family:var(--font-judul);font-size:30px;color:var(--emas);-webkit-text-stroke:1px var(--hijau)}
+.langkah h3{margin:6px 0 4px;font-size:18px}
+.langkah p{margin:0;color:var(--redup);font-size:15px}
+.kupon{background:var(--hijau);color:var(--krem);padding:36px 0}
+.kupon .bungkus{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.kupon h2{color:var(--krem);margin:0 0 6px}
+.kupon p{margin:0;max-width:36em}
+.kode{font-family:var(--font-judul);font-size:34px;font-weight:700;letter-spacing:2px;color:var(--emas);
+  border:2px dashed var(--emas);padding:10px 22px}
+footer{padding:36px 0 48px;color:var(--redup);font-size:15px}
+footer .toko{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 18px}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding:36px 0 28px;gap:28px}
+  .daftar{grid-template-columns:1fr}
+  .langkah{grid-template-columns:1fr;gap:20px}
+  .tombol-kedua{margin:12px 0 0;display:inline-block}
+}
+@media (prefers-reduced-motion:reduce){.tombol{transition:none}}
 </style>
 </head>
 <body>
+<header><div class="bungkus nav">
+  <a class="merek" href="#">Lapak<span>Pintar</span></a>
+  <nav>
+    <a href="#anak">Produk anak</a>
+    <a href="#umkm">Produk UMKM</a>
+    <a href="#cara">Cara beli</a>
+    <a href="https://lapak-pintar.myr.id">Toko Mayar</a>
+  </nav>
+</div></header>
 
-<header>
-  <div class="wrap nav">
-    <div class="brand">LAPAK <span>PINTAR</span></div>
+<main class="bungkus">
+  <div class="hero">
     <div>
-      <a class="btn btn-ghost" href="#produk">Produk</a>
-      <a class="btn btn-ghost" href="#reseller">Jadi Reseller</a>
-      <a class="btn btn-gold" href="#toko">Belanja Sekarang</a>
+      <h1>Catatan warung rapi, anak belajar tanpa drama HP.</h1>
+      <p>File digital siap pakai untuk usaha kecil dan orang tua. Sekali bayar, harga tampil jelas, bisa QRIS.</p>
+      <a class="tombol" href="#umkm">Lihat produknya</a>
+      <a class="tombol-kedua" href="#anak">Buat anak dulu</a>
     </div>
-  </div>
-</header>
-
-<div class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="badge">Template &amp; Spreadsheet UMKM — Siap Pakai</span>
-      <h1>Pembukuan Warung Rapi <em>Tanpa Ribet</em>, Laporan Jadi Otomatis</h1>
-      <p>Cukup catat transaksi harian di HP atau laptop. Arus Kas dan Laba Rugi terhitung otomatis — praktis untuk warung kelontong, toko sembako, dan usaha kecil lainnya.</p>
-      <div class="hero-cta">
-        <a class="btn btn-red" href="https://lynk.id/mollabetta">Pesan Sekarang</a>
-        <a class="btn btn-gold" href="https://wa.me/6285830657820?text=Halo%20Lapak%20Pintar%2C%20saya%20mau%20tanya%20produknya">Chat WhatsApp</a>
-        <a class="btn btn-ghost" href="#gratis">Coba Template Gratis</a>
-      </div>
-      <div class="ticks">
-        <span><b>✓</b> Bisa di Excel &amp; Google Sheets</span>
-        <span><b>✓</b> Sekali bayar, pakai selamanya</span>
-        <span><b>✓</b> Tanpa rumus rumit</span>
-      </div>
-    </div>
-    <div class="hero-card">
-      <h3>Contoh Rekap Bulanan</h3>
-      <div class="sub">Laba Bersih tercatat otomatis dari catatan harian</div>
+    <div class="buku" aria-label="Contoh rekap bulanan spreadsheet keuangan">
+      <h2>Contoh rekap sebulan</h2>
+      <p class="catatan">Angka contoh dari isi spreadsheet, bukan janji hasil.</p>
       <table>
         <tr><td>Penjualan</td><td>Rp3.700.000</td></tr>
-        <tr><td>Belanja Stok (Kulakan)</td><td class="neg">−Rp1.425.000</td></tr>
-        <tr><td>Biaya Operasional</td><td class="neg">−Rp284.000</td></tr>
-        <tr class="total"><td>Laba Bersih</td><td>Rp1.991.000</td></tr>
+        <tr><td>Belanja stok</td><td>−Rp1.425.000</td></tr>
+        <tr><td>Biaya operasional</td><td>−Rp284.000</td></tr>
+        <tr class="total"><td>Laba bersih</td><td>Rp1.991.000</td></tr>
       </table>
     </div>
   </div>
-</div>
 
-<section>
-  <div class="wrap">
-    <div class="kicker">Tantangan Pedagang Kecil</div>
-    <h2>Masih Mengalami Masalah Ini Saat Tutup Toko?</h2>
-    <p class="lead">Banyak pemilik warung bekerja keras dari pagi sampai malam, tetapi tetap kesulitan membaca kondisi keuangan usahanya sendiri.</p>
-    <div class="grid2">
-      <div class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></div>
-        <h3>Catatan manual berantakan</h3>
-        <p>Buku tulis &amp; nota kertas mudah terselip. Mencatat di buku tulis atau kertas bon sering membuat angka terlewat saat warung sedang ramai. Di akhir minggu, tulisan sulit dibaca ulang dan uang modal tercampur dengan uang belanja rumah tangga.</p>
+  <section id="anak">
+    <h2>Buat anak di rumah</h2>
+    <p class="pengantar">PDF printable, dicetak sendiri di kertas A4. Dampingi anaknya, kecepatannya beda-beda tiap anak.</p>
+    <div class="daftar">
+      <div class="produk">
+        <h3><a href="https://lapak-pintar.myr.id">Worksheet Anak 60 Halaman</a></h3><span class="harga">Rp29.000</span>
+        <p>Tracing garis, huruf, angka, dan labirin. Halaman awalnya garis lurus menuju bintang.</p>
       </div>
-      <div class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg></div>
-        <h3>Tidak tahu untung-rugi</h3>
-        <p>Laci kas terasa penuh tapi bingung sisanya. Jualan terlihat laris setiap hari, namun saat waktunya kulakan lagi, uang kas terasa pas-pasan. Tanpa laporan Laba Rugi yang jelas, sulit mengetahui apakah toko benar-benar untung atau justru rugi pelan-pelan.</p>
+      <div class="produk">
+        <h3><a href="https://lynk.id/mollabetta/xkr7zwq57vjy">Modul Belajar Anak 48 Halaman</a></h3><span class="harga">Rp29.000</span>
+        <p>Huruf, angka, berhitung, dan mewarnai untuk anak usia dini.</p>
+      </div>
+      <div class="produk">
+        <h3><a href="https://lapak-pintar.myr.id">Buku Mewarnai Anak 100 Halaman</a></h3><span class="harga">Rp29.000</span>
+        <p>Gambar besar garis tebal, enak diwarnai pakai krayon atau pensil warna.</p>
+      </div>
+      <div class="produk">
+        <h3><a href="https://lapak-pintar.myr.id">Buku Cerita Anak 30 Hari</a></h3><span class="harga">Rp29.000</span>
+        <p>Dongeng pendek sebelum tidur, tiap cerita ditutup pertanyaan seru.</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="kicker">Isi Spreadsheet Lengkap</div>
-    <h2>Catat Sekali, Semua Laporan Jadi Otomatis</h2>
-    <p class="lead">Dirancang khusus agar pedagang kecil tidak perlu menghitung ulang pakai kalkulator setiap malam.</p>
-    <div class="grid2">
-      <div class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg></div>
-        <h3>Arus Kas otomatis</h3>
-        <p>Setiap uang masuk dari penjualan dan uang keluar untuk kulakan atau biaya harian langsung memperbarui saldo kas warung secara langsung.</p>
+  <section id="umkm">
+    <h2>Buat usaha kecil</h2>
+    <p class="pengantar">Spreadsheet dan template catatan. Dibuka di Excel, Google Sheets, atau HP.</p>
+    <div class="daftar">
+      <div class="produk">
+        <h3><a href="https://lapak-pintar.myr.id">Spreadsheet Keuangan UMKM</a></h3><span class="harga">Rp49.000</span>
+        <p>Arus kas dan laba rugi terhitung otomatis dari catatan harian. Produk pertama kami yang terjual.</p>
       </div>
-      <div class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><path d="M15 6h4v4"/></svg></div>
-        <h3>Laba Rugi otomatis</h3>
-        <p>Lihat total penjualan, modal barang terjual, biaya operasional, hingga laba bersih bulanan dalam satu tampilan yang rapi.</p>
+      <div class="produk">
+        <h3><a href="https://lapak-pintar.myr.id">Kalkulator HPP &amp; Harga Jual</a></h3><span class="harga">Rp49.000</span>
+        <p>Hitung modal per porsi dan harga jualnya, tidak lagi menebak-nebak.</p>
+      </div>
+      <div class="produk">
+        <h3><a href="https://lapak-pintar.myr.id">Template Catatan Retur &amp; Komplain</a></h3><span class="harga">Rp29.000</span>
+        <p>Retur dan komplain pelanggan tercatat rapi, tindak lanjutnya jelas.</p>
+      </div>
+      <div class="produk">
+        <h3><a href="https://lynk.id/mollabetta/zn95l7wv3ex8">Paket Lengkap Lapak Pintar</a></h3><span class="harga">Rp249.000</span>
+        <p>Semua template UMKM dan modul anak dalam satu paket.</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="produk" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="wrap">
-    <div class="kicker">Produk Pilihan</div>
-    <h2>Yang Paling Dicari Pemilik Usaha</h2>
-    <p class="lead">Semua produk berupa file digital siap pakai — terkirim otomatis setelah pembayaran, bisa dibuka di HP, Excel, dan Google Sheets.</p>
-
-    <div class="bundle" style="margin-bottom:22px">
-      <div>
-        <h3>Paket Lengkap UMKM — <em>38 Template &amp; Spreadsheet</em></h3>
-        <p>Satu paket untuk semua kebutuhan catatan usaha: keuangan, stok, pelanggan, sampai promosi.</p>
-        <ul>
-          <li>Keuangan &amp; hitung harga jual</li>
-          <li>Catatan harian toko &amp; stok barang</li>
-          <li>Pelanggan, supplier &amp; pengiriman</li>
-          <li>Modul belajar anak printable</li>
-        </ul>
-      </div>
-      <div class="bprice">
-        <div class="was">Rp1.218.000</div>
-        <div class="now">Rp249.000</div>
-        <div class="save">Hemat Rp969.000 (80%)</div>
-        <a class="btn btn-gold" href="https://lynk.id/mollabetta/zn95l7wv3ex8">Ambil Paket Lengkap</a>
-      </div>
+  <section id="cara">
+    <h2>Cara belinya</h2>
+    <p class="pengantar">Tiga langkah, tidak pakai ribet.</p>
+    <div class="langkah">
+      <div><b>1</b><h3>Pilih produk</h3><p>Klik produknya, masuk ke toko resmi kami.</p></div>
+      <div><b>2</b><h3>Bayar QRIS</h3><p>QRIS, e-wallet, atau transfer bank. Di Mayar pakai kupon di bawah.</p></div>
+      <div><b>3</b><h3>File terkirim</h3><p>File langsung terkirim setelah pembayaran, tinggal dibuka atau dicetak.</p></div>
     </div>
+  </section>
+</main>
 
-    <div class="grid3">
-      <div class="prod">
-        <span class="tag hot">TERLARIS</span>
-        <h3>Spreadsheet Keuangan UMKM</h3>
-        <p>Arus Kas + Laba Rugi otomatis, lengkap dengan contoh terisi. Produk pertama kami yang terbukti terjual.</p>
-        <div class="price"><span class="now">Rp49.000</span></div>
-        <a class="btn btn-green" href="https://lynk.id/mollabetta">Lihat Produk</a>
-      </div>
-      <div class="prod">
-        <span class="tag">BARU</span>
-        <h3>Template Catatan Pengiriman &amp; Resi</h3>
-        <p>Untuk online shop: paket terkirim, nomor resi, dan ongkir terpantau rapi dalam satu file.</p>
-        <div class="price"><span class="now">Rp29.000</span></div>
-        <a class="btn btn-green" href="https://lynk.id/mollabetta/ql4p86elv8ej">Lihat Produk</a>
-      </div>
-      <div class="prod">
-        <span class="tag">BARU</span>
-        <h3>Modul Belajar Anak 4–6 Tahun</h3>
-        <p>PDF printable 48 halaman: huruf, angka, tracing, berhitung, dan mewarnai. Siap cetak di rumah.</p>
-        <div class="price"><span class="now">Rp29.000</span></div>
-        <a class="btn btn-green" href="https://lynk.id/mollabetta/xkr7zwq57vjy">Lihat Produk</a>
-      </div>
-      <div class="prod">
-        <span class="tag">UMKM</span>
-        <h3>Kartu Member &amp; Poin Pelanggan</h3>
-        <p>Catat member dan poin belanja pelanggan supaya mereka balik lagi ke toko Anda.</p>
-        <div class="price"><span class="now">Rp29.000</span></div>
-        <a class="btn btn-green" href="https://lynk.id/mollabetta">Lihat Produk</a>
-      </div>
-      <div class="prod">
-        <span class="tag">UMKM</span>
-        <h3>Template Modal &amp; Balik Modal</h3>
-        <p>Hitung modal awal dan kapan usaha balik modal — tidak lagi menebak-nebak.</p>
-        <div class="price"><span class="now">Rp29.000</span></div>
-        <a class="btn btn-green" href="https://lynk.id/mollabetta">Lihat Produk</a>
-      </div>
-      <div class="prod">
-        <span class="tag">KATALOG</span>
-        <h3>Dan 30+ Produk Lainnya</h3>
-        <p>Kartu stok, hitung HPP &amp; harga jual, catatan hutang-piutang, dan banyak lagi di toko kami.</p>
-        <div class="price"><span class="now">Mulai Rp29.000</span></div>
-        <a class="btn btn-outline" href="#toko">Buka Katalog Toko</a>
-      </div>
-    </div>
+<div class="kupon"><div class="bungkus">
+  <div>
+    <h2>Diskon 15% di toko Mayar</h2>
+    <p>Masukkan kode ini saat checkout di lapak-pintar.myr.id. Tanpa minimum belanja.</p>
   </div>
-</section>
+  <span class="kode">HEMAT15</span>
+</div></div>
 
-<section>
-  <div class="wrap">
-    <div class="kicker">Diskon &amp; Promo</div>
-    <h2>Lebih Hemat Buat Kamu</h2>
-    <p class="lead">Pakai promo yang sedang berjalan — jangan bayar harga penuh kalau bisa lebih murah.</p>
-    <div class="grid2">
-      <div class="coupon">
-        <p>Kode kupon di toko Mayar kami</p>
-        <div class="code">HEMAT15</div>
-        <p>Diskon <b>15%</b> untuk semua produk dan semua pelanggan, bisa dipakai ulang, tanpa minimum belanja. Masukkan kode <b>HEMAT15</b> saat checkout di lapak-pintar.myr.id.</p>
-        <p style="margin-top:14px"><a class="btn btn-red" href="https://lapak-pintar.myr.id">Belanja di Mayar</a></p>
-      </div>
-      <div class="coupon" id="gratis" style="border-color:var(--green)">
-        <p>Mulai dari yang gratis dulu</p>
-        <div class="code" style="color:var(--green);letter-spacing:1px">TEMPLATE GRATIS</div>
-        <p>Template Excel Pembukuan UMKM gratis dengan saldo otomatis dan contoh terisi — unduh, coba, dan rasakan bedanya sebelum membeli paket lengkapnya.</p>
-        <p style="margin-top:14px"><a class="btn btn-green" href="https://sites.google.com/view/lapakpintar">Unduh Gratis</a></p>
-      </div>
-    </div>
+<footer><div class="bungkus">
+  <div>Toko resmi Lapak Pintar, harga sama di empat toko:</div>
+  <div class="toko">
+    <a href="https://lapak-pintar.myr.id">Mayar</a>
+    <a href="https://lynk.id/mollabetta">Lynk</a>
+    <a href="https://clicky.id/lapakpintar">Clicky</a>
+    <a href="https://utas.me/lapakpintar">Utas</a>
   </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="kicker">Cara Pakai Mudah</div>
-    <h2>Mulai Rapikan Pembukuan dalam 3 Langkah</h2>
-    <p class="lead">Tidak perlu keahlian akuntansi. Buka file, ketik catatan harian, dan lihat hasilnya.</p>
-    <div class="grid3">
-      <div class="card step">
-        <div class="num">1</div>
-        <h3>Unduh file</h3>
-        <p>Setelah pembayaran, file langsung terkirim. Buka di Microsoft Excel, Google Sheets, atau aplikasi spreadsheet di HP.</p>
-      </div>
-      <div class="card step">
-        <div class="num">2</div>
-        <h3>Isi transaksi harian</h3>
-        <p>Ganti baris contoh dengan transaksi usaha Anda sendiri — satu baris setiap ada uang masuk atau keluar.</p>
-      </div>
-      <div class="card step">
-        <div class="num">3</div>
-        <h3>Laporan jadi sendiri</h3>
-        <p>Saldo Arus Kas dan Laba Rugi terhitung otomatis. Tinggal baca hasilnya kapan saja.</p>
-      </div>
-    </div>
+  <div class="toko">
+    <a href="https://sites.google.com/view/lapakpintar">Template gratis</a>
+    <a href="https://utas.me/lapakpintar/profile-page/ztcwbs">Jadi reseller, komisi 30%</a>
+    <a href="https://www.fiverr.com/lapakpintar">Jasa di Fiverr</a>
+    <a href="https://wa.me/6285830657820?text=Halo%20Lapak%20Pintar%2C%20saya%20mau%20tanya%20produknya">Tanya lewat WhatsApp</a>
   </div>
-</section>
-
-<section id="fiverr" style="padding-top:0">
-  <div class="wrap">
-    <div class="kicker">Butuh Dikerjakan Langsung?</div>
-    <h2>Pesan Jasa Kami di Fiverr</h2>
-    <p class="lead">Selain template siap pakai, kami juga menerima pesanan jasa untuk pembeli dari mana saja — pembayaran aman lewat Fiverr, revisi jelas, dan hasil kerja bisa dilihat dulu di portofolio gig kami.</p>
-    <div class="grid3">
-      <div class="card step">
-        <h3>Video Promo Produk</h3>
-        <p>Video vertikal siap jualan untuk TikTok Shop, Shopee, dan Instagram — mulai US$15.</p>
-      </div>
-      <div class="card step">
-        <h3>Edit Video + Caption</h3>
-        <p>Edit TikTok, Reels, dan Shorts lengkap dengan caption yang menahan penonton — mulai US$15.</p>
-      </div>
-      <div class="card step">
-        <h3>Landing Page Usaha</h3>
-        <p>Satu halaman penjualan rapi dengan tombol WhatsApp untuk usaha kecil Anda — mulai US$80.</p>
-      </div>
-    </div>
-    <p style="margin-top:14px"><a class="btn btn-gold" href="https://www.fiverr.com/lapakpintar">Lihat Semua Gig di Fiverr</a></p>
-  </div>
-</section>
-
-<section id="reseller" style="padding-top:0">
-  <div class="wrap">
-    <div class="reseller">
-      <h3>Jadi Reseller Lapak Pintar — <em>Komisi 30%</em> Setiap Penjualan</h3>
-      <p>Jual produk digital kami lewat link kamu sendiri. Tanpa stok barang, tanpa packing, tanpa kirim-kirim: produk terkirim otomatis dan komisi tercatat otomatis. Materi promosi siap pakai kami sediakan gratis.</p>
-      <div class="stat">
-        <div><b>30%</b><span>komisi per penjualan</span></div>
-        <div><b>Rp0</b><span>modal awal</span></div>
-        <div><b>41</b><span>produk bisa dijual</span></div>
-      </div>
-      <div class="row">
-        <a class="btn btn-gold" href="https://utas.me/lapakpintar/profile-page/ztcwbs">Daftar Reseller via Utas</a>
-        <a class="btn btn-ghost" href="https://web.mayar.id/sign-in/referral/efVkw3v">Daftar Reseller via Mayar</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="toko" style="padding-top:0">
-  <div class="wrap" style="text-align:center">
-    <div class="kicker">Siap Bikin Pembukuan Warung Lebih Rapi Mulai Hari Ini?</div>
-    <h2 style="margin-bottom:18px">Belanja di Toko Resmi Lapak Pintar</h2>
-    <div class="stores" style="justify-content:center">
-      <a class="btn btn-green" href="https://lynk.id/mollabetta">Lynk.id</a>
-      <a class="btn btn-green" href="https://lapak-pintar.myr.id">Mayar</a>
-      <a class="btn btn-green" href="https://clicky.id/lapakpintar">Clicky</a>
-      <a class="btn btn-green" href="https://utas.me/lapakpintar">Utas</a>
-      <a class="btn btn-gold" href="https://wa.me/6285830657820?text=Halo%20Lapak%20Pintar%2C%20saya%20mau%20tanya%20produknya">Chat WhatsApp</a>
-    </div>
-    <p style="color:var(--muted);font-size:14px;margin-top:16px">Pembayaran bisa QRIS, e-wallet, dan transfer bank. File langsung terkirim setelah pembayaran.</p>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <b>Lapak Pintar</b> — template digital praktis untuk UMKM Indonesia.<br>
-    Semoga usaha Anda makin lancar dan keuangannya makin jelas.
-  </div>
-</footer>
-
+  <div>Produk anak dan UMKM saja. File digital terkirim setelah pembayaran.</div>
+</div></footer>
 </body>
 </html>
